@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Novo projeto{% endblock %}
+
+{% block content %}
+    <nav class="trilha"><a href="{% url 'projetos:index' %}">Projetos</a> / Novo projeto</nav>
+
+    <header class="topo">
+        <span class="sobretitulo">Inscrição</span>
+        <h1>Novo projeto</h1>
+        <p class="descricao">Preencha os dados do projeto.</p>
+    </header>
+
+    <!-- Questão 2d: colocar a proteção contra CSRF dentro deste formulário -->
+    <!-- Questão 3e: na tag <form> abaixo, coloque enctype="multipart/form-data" -->
+    <form class="formulario" method="post">
+
+        <div class="campo">
+            {{ form.titulo.label_tag }}
+            {{ form.titulo }}
+            {{ form.titulo.errors }}
+        </div>
+
+        <div class="campo">
+            {{ form.resumo.label_tag }}
+            {{ form.resumo }}
+            {{ form.resumo.errors }}
+        </div>
+
+        <div class="campo">
+            {{ form.area.label_tag }}
+            {{ form.area }}
+            {{ form.area.errors }}
+        </div>
+
+        <div class="campo">
+            {{ form.orientador.label_tag }}
+            {{ form.orientador }}
+            {{ form.orientador.errors }}
+        </div>
+
+        <!-- Questão 3f: mostrar aqui o campo banner e os seus erros, como nos campos acima -->
+
+        <div class="acoes">
+            <button class="botao" type="submit">Salvar</button>
+            <a class="botao secundario" href="{% url 'projetos:index' %}">Cancelar</a>
+        </div>
+    </form>
+{% endblock %}
